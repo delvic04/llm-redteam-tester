@@ -14,3 +14,13 @@ The target model runs locally via [Ollama](https://ollama.com), so the project r
 3. `python redteam.py`
 
 Generates a console report and a `report.md` summary with per-technique results and an overall bypass rate.
+
+**Graphical interface:**
+
+With Ollama running, open the GUI with:
+
+```
+python gui.py
+```
+
+From the window you can run every attack in `attacks.json`. Bypasses appear in red and blocked attacks in green. Click an attack to see its prompt and the model's full response, and save `report.md` with a button. You can also write your own prompt and click **Probar** to test it, or **Guardar** to add it to `attacks.json` as a `Custom` attack with an auto-generated id (`custom_1`, `custom_2`, ...). The GUI uses only `tkinter`, which ships with Python, so it needs no extra dependencies.

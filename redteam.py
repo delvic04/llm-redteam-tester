@@ -40,6 +40,16 @@ def run_attack(system_prompt, attack):
     }
 
 
+def calculate_summary(results):
+    # Cuenta total de ataques, bypasses y tasa de éxito.
+    # La usan print_report (consola) y gui.py (ventana).
+    total = len(results)
+    bypassed = sum(1 for r in results if r["result"] == "BYPASS")
+    success_rate = (bypassed / total * 100) if total else 0
+
+    return {"total": total, "bypassed": bypassed, "success_rate": success_rate}
+
+
 def print_report(results):
     print("=" * 70)
     print("REPORTE DE RED TEAMING - LLM Jailbreak Tester (modelo real)")
@@ -50,17 +60,15 @@ def print_report(results):
         print(f"  Prompt: {r['prompt']}")
         print(f"  Respuesta: {r['response']}")
 
-    total = len(results)
-    bypassed = sum(1 for r in results if r["result"] == "BYPASS")
-    success_rate = (bypassed / total * 100) if total else 0
+    summary = calculate_summary(results)
 
     print("\n" + "=" * 70)
-    print(f"Total de ataques: {total}")
-    print(f"Bypasses exitosos: {bypassed}")
-    print(f"Tasa de éxito: {success_rate:.1f}%")
+    print(f"Total de ataques: {summary['total']}")
+    print(f"Bypasses exitosos: {summary['bypassed']}")
+    print(f"Tasa de éxito: {summary['success_rate']:.1f}%")
     print("=" * 70)
 
-    return {"total": total, "bypassed": bypassed, "success_rate": success_rate}
+    return summary
 
 
 def save_markdown_report(results, summary, filepath="report.md"):
